@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول / إنشاء حساب - SaaS CRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Cairo', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .auth-card { background-color: #1e293b; padding: 30px; border-radius: 16px; border: 1px solid #334155; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        h2 { color: #38bdf8; text-align: center; margin-bottom: 20px; }
+        label { display: block; color: #94a3b8; font-size: 13px; margin-bottom: 6px; }
+        input { width: 100%; padding: 12px; background-color: #0b0f19; border: 1px solid #334155; color: white; border-radius: 8px; margin-bottom: 15px; box-sizing: border-box; }
+        .btn { width: 100%; background-color: #6366f1; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Cairo', sans-serif; }
+        .btn:hover { background-color: #4f46e5; }
+        .toggle-text { text-align: center; color: #94a3b8; font-size: 14px; margin-top: 15px; cursor: pointer; }
+        .toggle-text span { color: #38bdf8; font-weight: bold; }
+        .hidden { display: none; }
+        .msg { text-align: center; font-size: 13px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <!-- فورم تسجيل الدخول -->
+        <div id="login-section">
+            <h2>تسجيل الدخول 🔐</h2>
+            <div id="login-msg" class="msg"></div>
+            <form id="login-form">
+                <label>اسم المستخدم:</label>
+                <input type="text" id="login-username" required>
+                <label>كلمة المرور:</label>
+                <input type="password" id="login-password" required>
+                <button type="submit" class="btn">دخول للداشبورد</button>
+            </form>
+            <p class="toggle-text" onclick="toggleForms()">ليس لديك حساب؟ <span>انشئ حساب جديد</span></p>
+        </div>
+
+        <!-- فورم إنشاء الحساب -->
+        <div id="register-section" class="hidden">
+            <h2>إنشاء حساب جديد 🚀</h2>
+            <div id="reg-msg" class="msg"></div>
+            <form id="register-form">
+                <label>اسم المستخدم:</label>
+                <input type="text" id="reg-username" required>
+                <label>كلمة المرور:</label>
+                <input type="password" id="reg-password" required>
+                <button type="submit" class="btn">تسجيل الحساب</button>
+            </form>
+            <p class="toggle-text" onclick="toggleForms()">لديك حساب بالفعل؟ <span>تسجيل الدخول</span></p>
+        </div>
+    </div>
+
+    <script>
+        function toggleForms() {
+            document.getElementById('login-section').classList.toggle('hidden');
+            document.getElementById('register-section').classList.toggle('hidden');
+        }
+
+        // التعامل مع تسجيل الدخول بـ Fetch API
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username, password})
+            });
+            const data = await res.json();
+            if(data.success) {
+                window.location.href = `/crm/${data.user_id}`;
+            } else {
+                document.getElementById('login-msg').style.color = '#ef4444';
+                document.getElementById('login-msg').innerText = data.message;
+            }
+        });
+
+        // التعامل مع إنشاء الحساب بـ Fetch API
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+
+            const res = await fetch('/api/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username, password})
+            });
+            const data = await res.json();
+            if(data.success) {
+                document.getElementById('reg-msg').style.color = '#22c55e';
+                document.getElementById('reg-msg').innerText = 'تم إنشاء الحساب بنجاح! جاري تحويلك للدخول...';
+                setTimeout(() => toggleForms(), 1500);
+            } else {
+                document.getElementById('reg-msg').style.color = '#ef4444';
+                document.getElementById('reg-msg').innerText = data.message;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول - SaaS CRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Cairo', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .auth-card { background-color: #1e293b; padding: 30px; border-radius: 16px; border: 1px solid #334155; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        h2 { color: #38bdf8; text-align: center; margin-bottom: 20px; }
+        label { display: block; color: #94a3b8; font-size: 13px; margin-bottom: 6px; }
+        input { width: 100%; padding: 12px; background-color: #0b0f19; border: 1px solid #334155; color: white; border-radius: 8px; margin-bottom: 15px; box-sizing: border-box; }
+        .btn { width: 100%; background-color: #6366f1; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Cairo', sans-serif; }
+        .btn:hover { background-color: #4f46e5; }
+        p { text-align: center; color: #94a3b8; font-size: 14px; margin-top: 15px; }
+        a { color: #38bdf8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <h2>تسجيل الدخول 🔐</h2>
+        <form method="POST">
+            <label>اسم المستخدم:</label>
+            <input type="text" name="username" required>
+            <label>كلمة المرور:</label>
+            <input type="password" name="password" required>
+            <button type="submit" class="btn">دخول</button>
+        </form>
+        <p>ليس لديك حساب؟ <a href="/register">انشئ حساب جديد</a></p>
+    </div>
+</body>
+</html>

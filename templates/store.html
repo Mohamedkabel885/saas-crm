@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.title if profile else 'متجر محمد' }}</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-family: Tahoma, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .bio-container {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .profile-card, .form-card {
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            margin-bottom: 25px;
+        }
+        h1 {
+            color: #818cf8;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        h3 {
+            color: #38bdf8;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .bio-btn {
+            background-color: #4f46e5;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+            border: 1px solid #6366f1;
+            display: block;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        .bio-btn:hover {
+            background-color: #4338ca;
+            transform: translateY(-2px);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #0f172a;
+            border: 1px solid #475569;
+            color: white;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .submit-btn {
+            background-color: #059669;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #047857;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bio-container">
+        <!-- كارت البروفايل -->
+        <div class="profile-card">
+            <h1>{{ profile.title if profile else 'متجر محمد للتسويق' }}</h1>
+            <p>{{ profile.bio if profile else 'أفضل الخدمات الرقمية وحلول المبيعات' }}</p>
+        </div>
+
+        <!-- قائمة الروابط الديناميكية -->
+        <div class="links-list">
+            {% if links %}
+                {% for link in links %}
+                    <a href="/api/click/{{ link.id }}" target="_blank" class="bio-btn">
+                        {{ link.title }} 🔗
+                    </a>
+                {% endfor %}
+            {% else %}
+                <p style="color: #64748b;">لا توجد روابط مضافة حالياً</p>
+            {% endif %}
+        </div>
+
+        <!-- فورم حجز الاستشارة أو طلب الخدمة (Leads Form) -->
+        <div class="form-card">
+            <h3>📝 احجز استشارتك أو اطلب خدمتك</h3>
+            <form id="leadForm">
+                <input type="text" id="leadName" placeholder="اسمك الكريم" required>
+                <input type="text" id="leadPhone" placeholder="رقم الهاتف (واتساب)" required>
+                <textarea id="leadService" rows="3" placeholder="تفاصيل الطلب أو نوع الاستشارة..." required></textarea>
+                <button type="submit" class="submit-btn">إرسال الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const userId = 1; // معرف المستخدم الحالي
+
+        document.getElementById('leadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('leadName').value,
+                phone: document.getElementById('leadPhone').value,
+                service_requested: document.getElementById('leadService').value
+            };
+
+            try {
+                const response = await fetch(`/api/submit-lead/${userId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if(response.ok) {
+                    alert('تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
+                    document.getElementById('leadForm').reset();
+                } else {
+                    alert('حدث خطأ، برجاء المحاولة مرة أخرى.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('فشل الاتصال بالسيرفر.');
+            }
+        });
+    </script>
+</body>
+</html>
